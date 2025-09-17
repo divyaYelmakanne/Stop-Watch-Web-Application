@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Stopwatch Web Application</title>
+    <link rel="stylesheet" href="assets/css/style.css" />
+    <link rel="stylesheet" href="assets/css/theme.css" />
+</head>
+<body>
+    <!-- Header -->
+    <div id="header-container"></div>
+
+    <main class="container">
+        <section class="stopwatch">
+            <div class="display" id="time-display">00:00:00.000</div>
+            <div class="controls">
+                <button id="start-pause-btn" class="btn">Start</button>
+                <button id="lap-btn" class="btn" disabled>Lap</button>
+                <button id="reset-btn" class="btn" disabled>Reset</button>
+            </div>
+            <div class="laps-container">
+                <h2>Lap Times</h2>
+                <ul id="laps-list" class="laps-list"></ul>
+                <div class="laps-controls">
+                    <button id="clear-laps-btn" class="btn" disabled>Clear Laps</button>
+                    <button id="export-csv-btn" class="btn" disabled>Export CSV</button>
+                    <button id="export-json-btn" class="btn" disabled>Export JSON</button>
+                </div>
+            </div>
+        </section>
+
+        <section class="settings">
+            <label for="dark-mode-toggle" class="toggle-label">
+                Dark Mode
+                <input type="checkbox" id="dark-mode-toggle" />
+                <span class="slider"></span>
+            </label>
+            <label for="sound-toggle" class="toggle-label">
+                Sound Notifications
+                <input type="checkbox" id="sound-toggle" checked />
+                <span class="slider"></span>
+            </label>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <div id="footer-container"></div>
+
+    <script src="assets/js/storage.js"></script>
+    <script src="assets/js/export.js"></script>
+    <script src="assets/js/stopwatch.js"></script>
+    <script>
+        // Load header and footer components
+        fetch('components/header.html')
+            .then(response => response.text())
+            .then(data => {
+                document.getElementById('header-container').innerHTML = data;
+            });
+        fetch('components/footer.html')
+            .then(response => response.text())
+            .then(data => {
+                document.getElementById('footer-container').innerHTML = data;
+            });
+    </script>
+</body>
+</html>
